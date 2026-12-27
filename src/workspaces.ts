@@ -58,12 +58,16 @@ export function workspaceSource(workspacePath: string): WorkspaceSource {
 }
 
 /**
- * Read every currently registered workspace as a role source.
+ * Read every currently registered workspace as a role source. Since DSH 0.4
+ * a workspace names a default environment instead of a directory, so the
+ * directory is read from the environment's main directory.
  * @param ctx - Host context carrying `workspaceRegistry`.
  * @returns Workspace role sources in registry order.
  */
 export function currentWorkspaceSources(ctx: Context): WorkspaceSource[] {
-  return ctx.workspaceRegistry.list().map(workspace => workspaceSource(workspace.path))
+  const registry = ctx.workspaceRegistry
+  return registry.list().map(workspace =>
+    workspaceSource(registry.environments.mainDirectory(workspace.defaultEnvironmentId)))
 }
 
 /** Compare two role sources by the fields that define their identity. */

@@ -32,7 +32,9 @@ export declare function globalRoleSource(): GlobalSource;
  */
 export declare function workspaceSource(workspacePath: string): WorkspaceSource;
 /**
- * Read every currently registered workspace as a role source.
+ * Read every currently registered workspace as a role source. Since DSH 0.4
+ * a workspace names a default environment instead of a directory, so the
+ * directory is read from the environment's main directory.
  * @param ctx - Host context carrying `workspaceRegistry`.
  * @returns Workspace role sources in registry order.
  */

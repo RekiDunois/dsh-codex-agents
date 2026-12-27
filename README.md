@@ -14,7 +14,7 @@
 
 ## 安装
 
-支持 DSH `>=0.2.1-rc.3 <0.3.0`。所用配置档须提供 `tools`、`subagents`、`agentPresets` 和 `workspaceRegistry` 服务；现有验收使用官方 `web` 配置档，默认 `headless` 配置缺少所需服务。
+支持 DSH `^0.4.0-rc.1`。所用配置档须提供 `tools`、`subagents`、`agentPresets` 和 `workspaceRegistry` 服务；现有验收使用官方 `web` 配置档，默认 `headless` 配置缺少所需服务。
 
 当前可从源码构建本地安装包。先安装 Node.js 24+、npm 和兼容的 DSH，并确保 `dsh` 命令可用：
 
@@ -23,7 +23,7 @@ git clone https://github.com/RekiDunois/dsh-codex-agents.git
 cd dsh-codex-agents
 npm ci
 npm pack
-dsh plugin --profile web add "$PWD/dsh-codex-agents-0.1.0.tgz"
+dsh plugin --profile web add "$PWD/dsh-codex-agents-0.2.0.tgz"
 ```
 
 `npm pack` 会通过 `prepack` 自动构建 `lib/`。上例按当前 `package.json` 的版本写出包名；版本变化后使用命令实际生成的文件。将 `web` 换成你实际使用、且具备上述服务的配置档。若 DSH 已在运行，重启对应配置档以加载新安装的插件。
